@@ -1,0 +1,3 @@
+[
+    "Erreur de connexion : HTTPConnectionPool(host='192.168.1.100', port=8181): Max retries exceeded with url: /onos/v1/devices (Caused by ConnectTimeoutError(<HTTPConnection(host='192.168.1.100', port=8181) at 0x1d1b1dd2c90>, 'Connection to 192.168.1.100 timed out. (connect timeout=None)'))"
+]

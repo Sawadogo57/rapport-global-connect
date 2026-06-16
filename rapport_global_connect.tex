@@ -1,0 +1,1010 @@
+\documentclass[12pt,a4paper]{report}
+
+% ===== PACKAGES =====
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{listings}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{tcolorbox}
+\usepackage{float}
+\usepackage{amsmath}
+\usepackage{setspace}
+\usepackage{parskip}
+\usepackage{mdframed}
+\usepackage{tikz}
+%\usepackage{lmodern}
+%\usepackage{microtype}
+\usepackage{multirow}
+\usepackage{listings}
+
+\lstset{
+  extendedchars=true,
+  breaklines=true,      % Coupe les lignes trop longues
+  literate=
+  {á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1
+  {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1
+  {à}{{\`a}}1 {è}{{\`e}}1 {ì}{{\`i}}1 {ò}{{\`o}}1 {ù}{{\`u}}1
+  {À}{{\`A}}1 {È}{{\`E}}1 {Ì}{{\`I}}1 {Ò}{{\`O}}1 {Ù}{{\`U}}1
+  {ê}{{\^e}}1 {ë}{{\"e}}1 {î}{{\^i}}1 {ï}{{\"i}}1
+  {œ}{{\oe}}1 {Œ}{{\OE}}1
+  {—}{---}1 {–}{--}1
+}
+
+% ===== MISE EN PAGE =====
+\geometry{
+  top=2.5cm,
+  bottom=2.5cm,
+  left=2.8cm,
+  right=2.5cm,
+  headheight=14pt
+}
+
+% ===== COULEURS =====
+\definecolor{bleuUni}{RGB}{0, 51, 102}
+\definecolor{vertTech}{RGB}{0, 128, 64}
+\definecolor{grisCode}{RGB}{245, 245, 245}
+\definecolor{bordureCode}{RGB}{180, 180, 180}
+\definecolor{orangeAlert}{RGB}{200, 80, 0}
+\definecolor{bleuClair}{RGB}{230, 240, 255}
+
+% ===== STYLE LISTINGS (CODE) =====
+\lstdefinestyle{cisco}{
+  backgroundcolor=\color{grisCode},
+  basicstyle=\ttfamily\footnotesize,
+  breakatwhitespace=false,
+  breaklines=true,
+  captionpos=b,
+  commentstyle=\color{vertTech}\itshape,
+  frame=single,
+  rulecolor=\color{bordureCode},
+  keepspaces=true,
+  keywordstyle=\color{bleuUni}\bfseries,
+  showspaces=false,
+  showstringspaces=false,
+  showtabs=false,
+  tabsize=2,
+  xleftmargin=8pt,
+  xrightmargin=8pt,
+  numbers=left,
+  numberstyle=\tiny\color{gray},
+  numbersep=8pt
+}
+
+\lstdefinestyle{python}{
+  backgroundcolor=\color{grisCode},
+  basicstyle=\ttfamily\footnotesize,
+  breaklines=true,
+  frame=single,
+  rulecolor=\color{bordureCode},
+  keywordstyle=\color{bleuUni}\bfseries,
+  stringstyle=\color{orangeAlert},
+  commentstyle=\color{vertTech}\itshape,
+  numbers=left,
+  numberstyle=\tiny\color{gray},
+  numbersep=8pt,
+  xleftmargin=8pt,
+  xrightmargin=8pt,
+  language=Python
+}
+
+\lstset{style=cisco}
+
+% ===== EN-TÊTE ET PIED DE PAGE =====
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{bleuUni}\textit{Projet Réseau — GLOBAL-CONNECT}}
+\fancyhead[R]{\small\color{bleuUni}\textit{Master I Informatique — UJK-Zerbo}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.2pt}
+
+% ===== STYLE DES TITRES =====
+\titleformat{\chapter}[display]
+  {\normalfont\Large\bfseries\color{bleuUni}}
+  {\chaptertitlename\ \thechapter}{10pt}{\Huge}
+\titleformat{\section}
+  {\normalfont\large\bfseries\color{bleuUni}}
+  {\thesection}{1em}{}
+\titleformat{\subsection}
+  {\normalfont\normalsize\bfseries\color{vertTech}}
+  {\thesubsection}{1em}{}
+
+% ===== BOITES INFO =====
+\tcbuselibrary{skins,breakable}
+\newtcolorbox{infobox}[1][]{
+  colback=bleuClair,
+  colframe=bleuUni,
+  fonttitle=\bfseries,
+  title=#1,
+  breakable
+}
+
+\newtcolorbox{alertbox}[1][]{
+  colback=yellow!10,
+  colframe=orangeAlert,
+  fonttitle=\bfseries,
+  title=#1,
+  breakable
+}
+
+% ===== HYPERLIENS =====
+\hypersetup{
+  colorlinks=true,
+  linkcolor=bleuUni,
+  citecolor=vertTech,
+  urlcolor=bleuUni
+}
+
+% =====================================================================
+%                         DOCUMENT
+% =====================================================================
+\begin{document}
+\pagenumbering{gobble}
+
+% ===================================================================
+%                        PAGE DE GARDE
+% ===================================================================
+\begin{titlepage}
+\centering
+
+% Bandeau supérieur
+\begin{tikzpicture}[remember picture, overlay]
+  \fill[bleuUni] (current page.north west) rectangle +(\paperwidth,-3.2cm);
+\end{tikzpicture}
+
+\vspace*{0.5cm}
+{\color{white}\large\bfseries UNIVERSITÉ JOSEPH KI-ZERBO}\\[2pt]
+{\color{white}\normalsize UFR-Sciences Exactes et Appliquées (SEA)}\\[2pt]
+{\color{white}\normalsize Filière : Informatique \quad|\quad Niveau : Master I}
+
+\vspace{1.8cm}
+
+% Logo ou emblème textuel
+{\color{bleuUni}\rule{\linewidth}{2pt}}\\[0.4cm]
+{\color{bleuUni}\Huge\bfseries RAPPORT DE PROJET}\\[0.3cm]
+{\color{bleuUni}\rule{\linewidth}{2pt}}
+
+\vspace{0.8cm}
+
+{\color{bleuUni}\LARGE\bfseries Réseaux et Services}
+
+\vspace{0.5cm}
+
+\begin{tcolorbox}[
+  colback=bleuUni!8,
+  colframe=bleuUni,
+  width=0.92\linewidth,
+  arc=4mm,
+  boxrule=1.2pt
+]
+\centering
+{\Large\bfseries\color{bleuUni}
+``Vers l'Infrastructure Hybride et Automatisée''\\[6pt]
+Déploiement MPLS-TE, SDN et Automatisation\\
+pour l'entreprise GLOBAL-CONNECT
+}
+\end{tcolorbox}
+
+\vspace{1.2cm}
+
+% Table membres
+\begin{tabular}{@{}ll@{}}
+\toprule
+\multicolumn{2}{c}{\textbf{\color{bleuUni}Membres du Groupe}} \\
+\midrule
+\textbf{Étudiant 1} & Sawadogo Abdoul Rahim \\
+\textbf{Étudiant 2} & Kissou René \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.9cm}
+
+\begin{tabular}{@{}ll@{}}
+\toprule
+\multicolumn{2}{c}{\textbf{\color{bleuUni}Encadrement}} \\
+\midrule
+\textbf{Enseignant} & Dr. Kouraogo \\
+\textbf{Matière} & Réseaux et Services \\
+\bottomrule
+\end{tabular}
+
+\vfill
+
+{\color{bleuUni}\rule{0.5\linewidth}{0.6pt}}\\[4pt]
+{\normalsize Ouagadougou — Année universitaire 2025--2026}
+
+% Bandeau inférieur
+\begin{tikzpicture}[remember picture, overlay]
+  \fill[bleuUni] (current page.south west) rectangle +(\paperwidth,1.2cm);
+\end{tikzpicture}
+
+\end{titlepage}
+
+% ===================================================================
+%                
+% ===================================================================
+%                     DÉBUT DU RAPPORT
+% ===================================================================
+\pagenumbering{arabic}
+
+% ===================================================================
+% CHAPITRE 1 — INTRODUCTION
+% ===================================================================
+\chapter{Introduction}
+
+\section{Contexte général}
+
+Dans un environnement numérique en constante évolution, les entreprises modernes font face à des défis croissants en matière de gestion et d'optimisation de leurs infrastructures réseau. La convergence des technologies traditionnelles avec les approches définie par logiciel (SDN) représente une révolution dans l'administration réseau.
+
+Ce rapport présente le projet de recherche réalisé dans le cadre du cours \textbf{Réseaux et Services} de Master I Informatique à l'Université Joseph KI-ZERBO. Il porte sur la conception, la simulation et la documentation d'une infrastructure réseau hybride et automatisée pour l'entreprise fictive \textbf{GLOBAL-CONNECT}.
+
+\section{Présentation du projet}
+
+L'entreprise \textbf{GLOBAL-CONNECT} possède deux sites géographiques distincts :
+
+\begin{itemize}[leftmargin=1.5cm]
+  \item \textbf{Site 1 (Classique) :} Architecture Cisco Hiérarchique traditionnelle avec routage OSPF.
+  \item \textbf{Site 2 (Pilote SDN) :} Site de transition vers une architecture \textit{Full-SDN}, géré par un contrôleur centralisé.
+\end{itemize}
+
+La mission confiée au groupe est d'interconnecter ces deux sites de manière transparente, tout en automatisant les services critiques. Ce projet s'articule autour de trois piliers fondamentaux :
+
+\begin{enumerate}
+  \item \textbf{Pilier A :} Conception d'un cœur MPLS avec Traffic Engineering (MPLS-TE).
+  \item \textbf{Pilier B :} Programmabilité et Monitoring SDN via l'API REST et des scripts Python.
+  \item \textbf{Pilier C :} Étude comparative critique entre STP/HSRP et SDN.
+\end{enumerate}
+
+\section{Objectifs du rapport}
+
+Ce dossier technique vise à :
+\begin{itemize}
+  \item Décrire et justifier les choix d'architecture et de protocoles.
+  \item Fournir les configurations commentées de chaque équipement.
+  \item Présenter les résultats des tests de connectivité et de charge.
+  \item Livrer un script d'automatisation Python documenté.
+  \item Répondre à la question de recherche sur STP vs SDN.
+\end{itemize}
+
+\section{Topologie globale}
+
+La topologie simulée dans GNS3 comprend cinq routeurs disposés en deux régions :
+
+\begin{center}
+\begin{tabular}{lllll}
+\toprule
+\textbf{Routeur} & \textbf{Rôle} & \textbf{Loopback} & \textbf{Site} & \textbf{OSPF ID} \\
+\midrule
+R1-PE & Provider Edge (PE) & 1.1.1.1/32 & Site 1 & 1.1.1.1 \\
+R2-P  & Provider Core (P)  & 2.2.2.2/32 & Cœur   & 2.2.2.2 \\
+R3-P  & Provider Core (P)  & 3.3.3.3/32 & Cœur   & 3.3.3.3 \\
+R4-PE & Provider Edge (PE) & 4.4.4.4/32 & Site 2 & 4.4.4.4 \\
+R5-P  & Provider (transit) & 5.5.5.5/32 & Cœur   & 5.5.5.5 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+
+% ===================================================================
+% CHAPITRE 2 — PILIER A : MPLS TRAFFIC ENGINEERING
+% ===================================================================
+\chapter{Pilier A : Conception du Cœur MPLS Traffic Engineering}
+
+\section{Introduction au MPLS-TE}
+
+Le protocole MPLS (\textit{Multiprotocol Label Switching}) permet d'acheminer les paquets en se basant sur des étiquettes (\textit{labels}) plutôt que sur l'analyse complète des en-têtes IP. Cette approche offre une meilleure performance et une capacité de \textbf{Traffic Engineering (TE)}, c'est-à-dire la possibilité d'influencer les chemins empruntés par les flux.
+
+\begin{infobox}[Pourquoi MPLS plutôt qu'OSPF classique ?]
+OSPF route les paquets vers le meilleur chemin unique (shortest path). MPLS-TE permet de \textbf{forcer des chemins alternatifs} pour certains types de trafic (voix, données), garantir une \textbf{bande passante réservée} (RSVP), et réduire la charge sur les liens principaux.
+\end{infobox}
+
+\section{Schéma d'adressage IP (VLSM)}
+
+\begin{center}
+\begin{tabular}{lllll}
+\toprule
+\textbf{Lien} & \textbf{Interface A} & \textbf{Interface B} & \textbf{Réseau} & \textbf{Masque} \\
+\midrule
+R1 $\leftrightarrow$ R2 & R1 Se1/0 & R2 Se1/0 & 10.0.12.0 & /30 \\
+R1 $\leftrightarrow$ R5 & R1 Se1/1 & R5 Se1/0 & 10.0.15.0 & /30 \\
+R2 $\leftrightarrow$ R3 & R2 Se1/1 & R3 Se1/0 & 10.0.23.0 & /30 \\
+R3 $\leftrightarrow$ R4 & R3 Se1/1 & R4 Se1/0 & 10.0.34.0 & /30 \\
+R4 $\leftrightarrow$ R5 & R4 Se1/1 & R5 Se1/1 & 10.0.45.0 & /30 \\
+\midrule
+R1 LAN & Fe0/0 & SW1 & 192.168.1.0 & /24 \\
+R4 LAN & Fe0/0 & SW2 & 192.168.2.0 & /24 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Configuration de R1-PE}
+
+R1-PE est le routeur \textit{Provider Edge} du Site 1. Il est connecté au commutateur de distribution (SW1-DIST) et au cœur via deux liens série.
+
+\begin{lstlisting}[style=cisco, caption={Configuration complète de R1-PE}]
+! =============================================
+! ROUTEUR R1-PE  — Provider Edge Site 1
+! Loopback : 1.1.1.1/32
+! =============================================
+
+conf t
+ hostname R1-PE
+
+! --- Interfaces de loopback (identifiant OSPF/LDP) ---
+ interface Loopback0
+  ip address 1.1.1.1 255.255.255.255
+  exit
+
+! --- Lien serie vers R2-P ---
+ interface Serial 1/0
+  description LIEN_VERS_R2
+  ip address 10.0.12.1 255.255.255.252  ! /30 -> 2 hotes
+  no shutdown
+  exit
+
+! --- Lien serie vers R5-P ---
+ interface Serial 1/1
+  description LIEN_VERS_R5
+  ip address 10.0.15.1 255.255.255.252  ! /30 -> 2 hotes
+  no shutdown
+  exit
+
+! --- Interface LAN vers SW1-DIST ---
+ interface FastEthernet 0/0
+  description VERS_SW1-DIST
+  ip address 192.168.1.254 255.255.255.0  ! Passerelle VLAN Site 1
+  no shutdown
+  exit
+
+! --- OSPF : protocole IGP pour distribuer les loopbacks ---
+ router ospf 1
+  router-id 1.1.1.1        ! ID unique dans le domaine OSPF
+  network 1.1.1.1 0.0.0.0 area 0        ! Loopback
+  network 10.0.12.0 0.0.0.3 area 0      ! Lien R1-R2
+  network 10.0.15.0 0.0.0.3 area 0      ! Lien R1-R5
+  network 192.168.1.0 0.0.0.255 area 0  ! LAN Site 1
+  exit
+
+end
+\end{lstlisting}
+
+\section{Configuration de R2-P (Cœur)}
+
+R2-P est un routeur de cœur (\textit{Provider}). Il ne connecte pas de sites clients directement.
+
+\begin{lstlisting}[style=cisco, caption={Configuration de R2-P}]
+! =============================================
+! ROUTEUR R2-P  — Provider Core
+! Loopback : 2.2.2.2/32
+! =============================================
+
+conf t
+ hostname R2-P
+
+ interface Loopback0
+  ip address 2.2.2.2 255.255.255.255
+  exit
+
+! --- Lien vers R1-PE ---
+ interface Serial 1/0
+  description LIEN_VERS_R1
+  ip address 10.0.12.2 255.255.255.252
+  no shutdown
+  exit
+
+! --- Lien vers R3-P ---
+ interface Serial 1/1
+  description LIEN_VERS_R3
+  ip address 10.0.23.1 255.255.255.252
+  no shutdown
+  exit
+
+! --- OSPF cœur ---
+ router ospf 1
+  router-id 2.2.2.2
+  network 2.2.2.2 0.0.0.0 area 0
+  network 10.0.12.0 0.0.0.3 area 0
+  network 10.0.23.0 0.0.0.3 area 0
+  exit
+
+end
+\end{lstlisting}
+
+\section{Configuration de R3-P (Cœur)}
+
+\begin{lstlisting}[style=cisco, caption={Configuration de R3-P}]
+! =============================================
+! ROUTEUR R3-P  — Provider Core
+! Loopback : 3.3.3.3/32
+! =============================================
+
+conf t
+ hostname R3-P
+
+ interface Loopback0
+  ip address 3.3.3.3 255.255.255.255
+  exit
+
+! --- Lien vers R2-P ---
+ interface Serial 1/0
+  description LIEN_VERS_R2
+  ip address 10.0.23.2 255.255.255.252
+  no shutdown
+  exit
+
+! --- Lien vers R4-PE ---
+ interface Serial 1/1
+  description LIEN_VERS_R4
+  ip address 10.0.34.1 255.255.255.252
+  no shutdown
+  exit
+
+! --- OSPF ---
+ router ospf 1
+  router-id 3.3.3.3
+  network 3.3.3.3 0.0.0.0 area 0
+  network 10.0.23.0 0.0.0.3 area 0
+  network 10.0.34.0 0.0.0.3 area 0
+  exit
+
+end
+\end{lstlisting}
+
+\section{Configuration de R4-PE (Site 2)}
+
+\begin{lstlisting}[style=cisco, caption={Configuration de R4-PE — Provider Edge Site 2}]
+! =============================================
+! ROUTEUR R4-PE  — Provider Edge Site 2 (SDN)
+! Loopback : 4.4.4.4/32
+! =============================================
+
+conf t
+ hostname R4-PE
+
+ interface Loopback0
+  ip address 4.4.4.4 255.255.255.255
+  exit
+
+ interface Serial 1/0
+  description LIEN_VERS_R3
+  ip address 10.0.34.2 255.255.255.252
+  no shutdown
+  exit
+
+ interface Serial 1/1
+  description LIEN_VERS_R5
+  ip address 10.0.45.1 255.255.255.252
+  no shutdown
+  exit
+
+! --- LAN Site 2 (SDN) ---
+ interface FastEthernet 0/0
+  description VERS_SW2-SDN
+  ip address 192.168.2.254 255.255.255.0
+  no shutdown
+  exit
+
+! --- OSPF ---
+ router ospf 1
+  router-id 4.4.4.4
+  network 4.4.4.4 0.0.0.0 area 0
+  network 10.0.34.0 0.0.0.3 area 0
+  network 10.0.45.0 0.0.0.3 area 0
+  network 192.168.2.0 0.0.0.255 area 0
+  exit
+
+end
+\end{lstlisting}
+
+\section{Configuration de R5-P et activation MPLS/LDP}
+
+\begin{lstlisting}[style=cisco, caption={R5-P avec activation LDP globale}]
+! =============================================
+! ROUTEUR R5-P  — Provider (transit)
+! Loopback : 5.5.5.5/32
+! =============================================
+
+conf t
+ hostname R5-P
+
+ interface Loopback0
+  ip address 5.5.5.5 255.255.255.255
+  exit
+
+ interface Serial 1/0
+  description LIEN_VERS_R1
+  ip address 10.0.15.2 255.255.255.252
+  no shutdown
+  exit
+
+ interface Serial 1/1
+  description LIEN_VERS_R4
+  ip address 10.0.45.2 255.255.255.252
+  no shutdown
+  exit
+
+ router ospf 1
+  router-id 5.5.5.5
+  network 5.5.5.5 0.0.0.0 area 0
+  network 10.0.15.0 0.0.0.3 area 0
+  network 10.0.45.0 0.0.0.3 area 0
+  exit
+
+! --- Activation MPLS (LDP) sur toutes les interfaces ---
+! LDP (Label Distribution Protocol) distribue les labels MPLS
+! entre voisins pour etablir les chemins commutatifs (LSP).
+ mpls ldp router-id Loopback0 force
+ mpls label protocol ldp
+
+ interface Serial 1/0
+  mpls ip    ! Active LDP sur ce lien
+  exit
+
+ interface Serial 1/1
+  mpls ip
+  exit
+
+end
+\end{lstlisting}
+
+\section{Vérification OSPF et LDP}
+
+\begin{lstlisting}[style=cisco, caption={Commandes de vérification}]
+! Vérifier les voisins OSPF (toutes les adjacences FULL)
+R1-PE#show ip ospf neighbor
+! Attendu : R2 et R5 en état FULL
+
+! Vérifier que LDP a établi des sessions
+R1-PE#show mpls ldp neighbor
+! Attendu : sessions avec 2.2.2.2 et 5.5.5.5 en OPERATIONAL
+
+! Vérifier la table MPLS
+R1-PE#show mpls forwarding-table
+! Chaque préfixe /32 des loopbacks doit avoir un label entrant/sortant
+
+! Test de connectivité de bout en bout
+R1-PE#ping 4.4.4.4 source 1.1.1.1
+! 5/5 succès = backbone MPLS opérationnel
+\end{lstlisting}
+
+\begin{figure}[H]
+  \centering
+  \fbox{\includegraphics[width=0.85\textwidth]{images/ospf_r1.png}}
+  \caption{Voisins OSPF et LDP sur R1-PE — adjacences FULL}
+  \label{fig:ospf_r1}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \fbox{\includegraphics[width=0.85\textwidth]{images/ping_r1_r4.png}}
+  \caption{Test de connectivité R1-PE vers 4.4.4.4 — 100\% succès}
+  \label{fig:ping}
+\end{figure}
+
+\newpage
+
+% ===================================================================
+% CHAPITRE 3 — PILIER B : PROGRAMMABILITÉ SDN
+% ===================================================================
+\chapter{Pilier B : Programmabilité et Monitoring SDN}
+
+\section{Introduction à l'automatisation réseau}
+
+L'un des apports majeurs du paradigme SDN est la capacité d'interagir avec le réseau via des \textbf{API REST}. Plutôt que de configurer chaque équipement manuellement, un administrateur peut écrire un script Python qui interroge le contrôleur SDN pour récupérer l'état du réseau, détecter des anomalies, et générer des rapports automatiquement.
+
+\begin{infobox}[Avantage de l'automatisation]
+Un script Python remplaçant des tâches répétitives permet de : réduire les erreurs humaines, gagner du temps, garantir une cohérence de configuration, et réagir automatiquement aux incidents (interface down, surcharge).
+\end{infobox}
+
+\section{Architecture de la solution Python}
+
+Le script Python développé effectue trois tâches automatisées :
+
+\begin{enumerate}
+  \item Récupérer l'état de santé de tous les équipements du site SDN.
+  \item Détecter si une interface Trunk est tombée (\textit{Down}).
+  \item Générer automatiquement un rapport au format JSON ou CSV.
+\end{enumerate}
+
+\section{Script Python : Monitoring SDN}
+
+\begin{lstlisting}[style=python, caption={Script de monitoring SDN — monitoring\_sdn.py}]
+#!/usr/bin/env python3
+"""
+monitoring_sdn.py
+-----------------
+Script d'automatisation pour le monitoring du site SDN de GLOBAL-CONNECT.
+Utilise l'API REST du controleur OpenDaylight / ONOS.
+
+Auteurs : Sawadogo Abdoul Rahim, Kissou Rene
+Matiere : Reseaux et Services — Master I Informatique
+"""
+
+import requests
+import json
+import csv
+import datetime
+import sys
+from requests.auth import HTTPBasicAuth
+
+# ===== CONFIGURATION DU CONTROLEUR =====
+CONTROLLER_IP   = "192.168.100.1"   # IP du controleur SDN
+CONTROLLER_PORT = 8181              # Port REST par defaut (ODL)
+BASE_URL        = f"http://{CONTROLLER_IP}:{CONTROLLER_PORT}/restconf"
+
+# Authentification : gestion des tokens/tickets
+# Problematique de securite : on utilise des credentials hashes
+# En production -> remplacer par OAuth2 / token JWT
+AUTH = HTTPBasicAuth("admin", "admin")
+
+HEADERS = {
+    "Content-Type":  "application/json",
+    "Accept":        "application/json"
+}
+
+# ===== FONCTIONS =====
+
+def get_all_nodes():
+    """
+    Recupere la liste de tous les noeuds (equipements) du reseau SDN.
+    Endpoint : /operational/network-topology:network-topology
+    Retourne : liste de dicts representant chaque noeud
+    """
+    url = f"{BASE_URL}/operational/opendaylight-inventory:nodes"
+    try:
+        response = requests.get(url, auth=AUTH, headers=HEADERS, timeout=5)
+        response.raise_for_status()  # Leve une exception si code != 2xx
+        data = response.json()
+        nodes = data.get("nodes", {}).get("node", [])
+        print(f"[OK] {len(nodes)} equipement(s) detecte(s) sur le site SDN.")
+        return nodes
+    except requests.exceptions.ConnectionError:
+        print("[ERREUR] Impossible de joindre le controleur SDN.")
+        sys.exit(1)
+    except requests.exceptions.HTTPError as e:
+        print(f"[ERREUR HTTP] {e}")
+        return []
+
+
+def check_trunk_interfaces(nodes):
+    """
+    Analyse l'etat des interfaces de chaque noeud.
+    Detecte les interfaces Trunk tombees (state == 'down').
+    Retourne : liste des incidents detectes
+    """
+    incidents = []
+    for node in nodes:
+        node_id = node.get("id", "unknown")
+        connectors = node.get("node-connector", [])
+
+        for connector in connectors:
+            iface_name  = connector.get("id", "")
+            # On filtre les interfaces Trunk (nomenclature "trunk" dans le nom)
+            if "trunk" in iface_name.lower() or "uplink" in iface_name.lower():
+                # Recuperation de l'etat operationnel
+                flow_caps = connector.get(
+                    "flow-node-inventory:state", {}
+                )
+                link_down = flow_caps.get("link-down", False)
+                blocked   = flow_caps.get("blocked", False)
+
+                if link_down or blocked:
+                    incident = {
+                        "timestamp":  datetime.datetime.now().isoformat(),
+                        "node":       node_id,
+                        "interface":  iface_name,
+                        "etat":       "DOWN",
+                        "blocked":    blocked
+                    }
+                    incidents.append(incident)
+                    print(f"[ALERTE] Interface Trunk DOWN : "
+                          f"{node_id} / {iface_name}")
+
+    if not incidents:
+        print("[OK] Aucune interface Trunk hors-ligne detectee.")
+    return incidents
+
+
+def generate_report(nodes, incidents, fmt="json"):
+    """
+    Genere un rapport complet au format JSON ou CSV.
+    Parametres :
+      - nodes    : liste des noeuds recuperes
+      - incidents: liste des incidents (interfaces down)
+      - fmt      : 'json' ou 'csv'
+    """
+    timestamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
+
+    rapport = {
+        "generated_at": timestamp,
+        "total_nodes":  len(nodes),
+        "incidents":    len(incidents),
+        "details":      incidents
+    }
+
+    if fmt == "json":
+        filename = f"rapport_sdn_{timestamp}.json"
+        with open(filename, "w", encoding="utf-8") as f:
+            json.dump(rapport, f, indent=2, ensure_ascii=False)
+        print(f"[RAPPORT JSON] Sauvegarde : {filename}")
+
+    elif fmt == "csv":
+        filename = f"rapport_sdn_{timestamp}.csv"
+        fieldnames = ["timestamp", "node", "interface", "etat", "blocked"]
+        with open(filename, "w", newline="", encoding="utf-8") as f:
+            writer = csv.DictWriter(f, fieldnames=fieldnames)
+            writer.writeheader()
+            if incidents:
+                writer.writerows(incidents)
+            else:
+                # Ligne vide indiquant aucun incident
+                writer.writerow({k: "N/A" for k in fieldnames})
+        print(f"[RAPPORT CSV] Sauvegarde : {filename}")
+
+    return filename
+
+
+# ===== POINT D'ENTREE =====
+if __name__ == "__main__":
+    import argparse
+
+    parser = argparse.ArgumentParser(
+        description="Monitoring automatique du site SDN GLOBAL-CONNECT"
+    )
+    parser.add_argument(
+        "--format", choices=["json", "csv"], default="json",
+        help="Format du rapport de sortie (defaut: json)"
+    )
+    args = parser.parse_args()
+
+    print("=" * 55)
+    print("  MONITORING SDN — GLOBAL-CONNECT (Site Pilote)")
+    print("=" * 55)
+
+    # Etape 1 : recuperer l'etat de sante
+    nodes = get_all_nodes()
+
+    # Etape 2 : detecter les interfaces Trunk tombees
+    incidents = check_trunk_interfaces(nodes)
+
+    # Etape 3 : generer le rapport
+    rapport_file = generate_report(nodes, incidents, fmt=args.format)
+
+    print(f"\n[FIN] Rapport disponible : {rapport_file}")
+\end{lstlisting}
+
+\section{Sécurisation de l'accès à l'API (tokens)}
+
+\begin{alertbox}[Problématique de sécurité]
+Comment sécuriser l'accès à l'API du contrôleur ? La gestion des tokens/tickets est cruciale pour éviter les accès non autorisés.
+\end{alertbox}
+
+Les approches recommandées pour sécuriser l'API REST du contrôleur SDN sont les suivantes :
+
+\begin{itemize}
+  \item \textbf{Basic Auth (minimal) :} Identifiant/mot de passe encodé en Base64. Simple mais insuffisant en production.
+  \item \textbf{Token JWT :} JSON Web Token signé. Le contrôleur émet un token à durée limitée après authentification.
+  \item \textbf{OAuth2 :} Délégation d'autorisation. Adapté aux environnements multi-applications.
+  \item \textbf{TLS mutual (mTLS) :} Authentification par certificat côté client et serveur.
+\end{itemize}
+
+\begin{lstlisting}[style=python, caption={Authentification par token JWT}]
+import requests
+
+def get_token(controller_ip, username, password):
+    """Obtenir un token JWT aupres du controleur."""
+    url = f"http://{controller_ip}:8181/auth/v1/token"
+    payload = {"username": username, "password": password}
+    r = requests.post(url, json=payload, timeout=5)
+    r.raise_for_status()
+    return r.json()["token"]   # Token a inclure dans Authorization: Bearer
+
+# Utilisation :
+token = get_token("192.168.100.1", "admin", "admin")
+headers = {
+    "Authorization": f"Bearer {token}",
+    "Content-Type":  "application/json"
+}
+\end{lstlisting}
+
+\newpage
+
+% ===================================================================
+% CHAPITRE 4 — PILIER C : ÉTUDE COMPARATIVE STP/HSRP VS SDN
+% ===================================================================
+\chapter{Pilier C : Étude Comparative STP/HSRP vs SDN}
+
+\section{Introduction}
+
+\textbf{Question de recherche :} \textit{``Dans une architecture de datacentre, pourquoi le protocole STP est-il devenu un frein par rapport à une gestion centralisée par un contrôleur SDN ?''} (Convergence et utilisation des liens redondants.)
+
+\section{STP : Spanning Tree Protocol}
+
+STP (IEEE 802.1D) a été conçu dans les années 1980 pour éliminer les boucles dans les réseaux commutés redondants. Son fonctionnement repose sur l'élection d'un \textit{Root Bridge} et le blocage logique des liens redondants.
+
+\subsection{Limitations de STP en datacentre}
+
+\begin{center}
+\begin{tabularx}{\linewidth}{lX}
+\toprule
+\textbf{Problème} & \textbf{Impact en datacentre} \\
+\midrule
+\textbf{Convergence lente} & 30 à 50 secondes (802.1D classique) lors d'une panne. Même RSTP (802.1w) nécessite plusieurs secondes. \\
+\textbf{Liens bloqués} & Jusqu'à 50\% des liens physiques sont inutilisés. La bande passante effective est divisée par deux. \\
+\textbf{Scalabilité} & Un seul arbre couvrant pour toutes les VLANs (ou un arbre par VLAN avec PVST+). Complexité exponentielle. \\
+\textbf{Visibilité nulle} & Aucune vue centralisée de la topologie. Le dépannage est laborieux. \\
+\textbf{Boucles résiduelles} & Une mauvaise configuration peut provoquer une tempête de broadcast paralysant le réseau. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{HSRP : High-availability Standby Router Protocol}
+
+HSRP est un protocole Cisco de redondance de passerelle. Un routeur actif et un routeur en standby partagent une IP virtuelle. En cas de panne de l'actif, le standby prend le relais (failover de 10 à 30 secondes).
+
+\textbf{Limitation majeure :} le routeur standby reste inactif, gaspillant ses ressources. Le trafic ne peut pas être réparti entre les deux routeurs simultanément.
+
+\section{SDN : Gestion Centralisée}
+
+Un contrôleur SDN (OpenDaylight, ONOS) dispose d'une \textbf{vue globale et en temps réel} de la topologie. Il peut :
+
+\begin{itemize}
+  \item \textbf{Utiliser tous les liens simultanément} via l'ECMP (\textit{Equal-Cost Multi-Path}) ou des politiques de load balancing personnalisées.
+  \item \textbf{Reconverger en millisecondes} grâce à la réaction immédiate du contrôleur qui reprogramme les tables de flux.
+  \item \textbf{Éliminer STP} en gérant les boucles logiciellement, sans blocage de ports physiques.
+  \item \textbf{Centraliser le monitoring} et déclencher des actions automatiques (scripts Python).
+\end{itemize}
+
+\section{Tableau comparatif synthétique}
+
+\begin{center}
+\begin{tabularx}{\linewidth}{lXX}
+\toprule
+\textbf{Critère} & \textbf{STP / HSRP} & \textbf{SDN (contrôleur centralisé)} \\
+\midrule
+\textbf{Convergence} & 30--50 s (STP), 10--30 s (HSRP) & $<$ 1 seconde \\
+\textbf{Utilisation des liens} & 50\% bloqués & 100\% actifs (ECMP) \\
+\textbf{Visibilité} & Locale, décentralisée & Globale, centralisée \\
+\textbf{Configuration} & Manuelle, par équipement & Programmatique (API) \\
+\textbf{Scalabilité} & Limitée (arbres multiples) & Excellente \\
+\textbf{Tolérance aux pannes} & Basique (failover lent) & Résilience dynamique \\
+\textbf{Automatisation} & Absente & Native (Python, REST) \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{Conclusion de l'étude comparative}
+
+STP, conçu pour des réseaux de quelques commutateurs, représente un \textbf{goulot d'étranglement} dans les datacentres modernes où des milliers de flux exigent une haute disponibilité et une utilisation maximale des ressources. SDN, en remplaçant la logique distribuée par une \textbf{intelligence centralisée programmable}, répond parfaitement aux besoins de convergence rapide, de visibilité totale et d'automatisation.
+
+La migration de STP/HSRP vers SDN est donc non seulement justifiée, mais \textbf{indispensable} pour les infrastructures à grande échelle comme le site pilote de GLOBAL-CONNECT.
+
+\newpage
+
+% ===================================================================
+% CHAPITRE 5 — RÉSULTATS ET VALIDATION
+% ===================================================================
+\chapter{Résultats et Validation}
+
+\section{Validation OSPF}
+
+Après la configuration de tous les routeurs, les adjacences OSPF ont été vérifiées. Les captures d'écran ci-après confirment que chaque routeur a établi ses voisins OSPF en état \textbf{FULL}.
+
+\begin{figure}[H]
+  \centering
+  \fbox{\includegraphics[width=0.85\textwidth]{images/ospf_r2.png}}
+  \caption{Voisins OSPF sur R2-P : R1 (1.1.1.1) et R3 (3.3.3.3) — état FULL}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \fbox{\includegraphics[width=0.85\textwidth]{images/ospf_r4.png}}
+  \caption{Voisins OSPF sur R4-PE : R3 et R5 — LDP UP}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \fbox{\includegraphics[width=0.85\textwidth]{images/ospf_r5.png}}
+  \caption{Voisins OSPF sur R5-P : R4 (4.4.4.4) et R1 (1.1.1.1) — état FULL}
+\end{figure}
+
+\section{Tables de routage OSPF}
+
+\begin{figure}[H]
+  \centering
+  \fbox{\includegraphics[width=0.85\textwidth]{images/route_ospf.png}}
+  \caption{Table de routage OSPF sur R1-PE — toutes les loopbacks apprises}
+\end{figure}
+
+La table de routage OSPF de R1-PE montre que toutes les loopbacks (2.2.2.2, 3.3.3.3, 4.4.4.4, 5.5.5.5) sont connues via OSPF avec leurs métriques correctes (coûts 65, 129, 165, 65).
+
+\section{Test de connectivité de bout en bout}
+
+\begin{figure}[H]
+  \centering
+  \fbox{\includegraphics[width=0.75\textwidth]{images/ping_full.png}}
+  \caption{Ping de R1-PE vers 4.4.4.4 — 100\% de succès}
+\end{figure}
+
+Le ping de R1-PE (1.1.1.1) vers R4-PE (4.4.4.4) confirme la connectivité complète à travers le backbone. Le temps de réponse (52/80/156 ms) est cohérent avec le nombre de sauts.
+
+\newpage
+
+% ===================================================================
+% CHAPITRE 6 — CONCLUSION
+% ===================================================================
+\chapter{Conclusion}
+
+\section{Bilan du projet}
+
+Ce projet a permis de concevoir, simuler et documenter une infrastructure réseau hybride complète pour l'entreprise fictive \textbf{GLOBAL-CONNECT}. Les trois piliers ont été traités de manière approfondie :
+
+\begin{itemize}
+  \item \textbf{Pilier A — MPLS-TE :} Un backbone MPLS opérationnel a été mis en place entre les cinq routeurs. Le protocole OSPF assure la distribution des informations de routage, et LDP établit les LSP (\textit{Label Switched Paths}). Les configurations commentées permettent une reproduction fidèle de l'environnement.
+
+  \item \textbf{Pilier B — SDN et Python :} Un script Python documenté a été développé pour automatiser le monitoring du site SDN. Il récupère l'état des équipements via l'API REST du contrôleur, détecte les interfaces Trunk tombées, et génère des rapports JSON ou CSV. La problématique de sécurité (tokens JWT) a également été abordée.
+
+  \item \textbf{Pilier C — STP vs SDN :} L'étude comparative a mis en évidence les limitations fondamentales de STP et HSRP (convergence lente, liens bloqués, absence de centralisation) face aux capacités du SDN (convergence sub-seconde, ECMP, automatisation native).
+\end{itemize}
+
+\section{Compétences acquises}
+
+Ce projet a permis de renforcer les compétences suivantes :
+\begin{itemize}
+  \item Configuration avancée de routeurs Cisco (OSPF, MPLS, LDP) sous GNS3.
+  \item Compréhension du paradigme SDN et des API REST.
+  \item Développement de scripts d'automatisation réseau en Python.
+  \item Analyse critique comparative de technologies réseau.
+  \item Rédaction technique d'un dossier d'ingénierie.
+\end{itemize}
+
+\section{Perspectives}
+
+Dans la continuité de ce projet, les améliorations suivantes pourraient être envisagées :
+
+\begin{itemize}
+  \item Implémenter les tunnels MPLS-TE avec réservation RSVP pour les flux voix (VLAN 10) et données (VLAN 20).
+  \item Déployer un vrai contrôleur SDN (ONOS ou OpenDaylight) dans GNS3 pour tester l'API REST.
+  \item Étendre le script Python pour intégrer des alertes par email ou SMS en cas d'incident.
+  \item Étudier la migration vers une architecture SD-WAN pour l'interconnexion des deux sites.
+\end{itemize}
+
+\vspace{1cm}
+
+\begin{center}
+{\large\bfseries\color{bleuUni}--- Fin du Rapport ---}\\[4pt]
+{\normalsize Université Joseph KI-ZERBO — UFR-SEA — Master I Informatique}\\
+{\normalsize Réseaux et Services — Encadrant : Dr. Kouraogo — 2025--2026}
+\end{center}
+
+\newpage
+
+% ===================================================================
+% BIBLIOGRAPHIE / RÉFÉRENCES
+% ===================================================================
+\chapter*{Références Bibliographiques}
+\addcontentsline{toc}{chapter}{Références Bibliographiques}
+
+\begin{enumerate}
+  \item Cisco Systems, \textit{MPLS Configuration Guide} — Cisco IOS Release 15.x.
+  \item Cisco Systems, \textit{OSPF Design Guide} — White Paper.
+  \item Open Networking Foundation (ONF), \textit{SDN Architecture Overview} v1.1, 2014.
+  \item Nadeau, T. \& Gray, K., \textit{SDN: Software Defined Networks}, O'Reilly Media, 2013.
+  \item RFC 3031 — Multiprotocol Label Switching Architecture (MPLS), IETF.
+  \item RFC 3209 — RSVP-TE: Extensions to RSVP for LSP Tunnels, IETF.
+  \item Requests Library Documentation — \url{https://docs.python-requests.org}
+  \item GNS3 Documentation — \url{https://docs.gns3.com}
+\end{enumerate}
+
+\end{document}

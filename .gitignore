@@ -1,0 +1,16 @@
+# LaTeX
+*.aux
+*.log
+*.toc
+*.synctex.gz
+*.out
+*.fls
+*.fdb_latexmk
+
+# Wireshark captures (optionnel, souvent lourd)
+*.pcapng
+*.pcap
+
+# Dossiers système
+Thumbs.db
+.DS_Store
